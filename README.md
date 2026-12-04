@@ -65,7 +65,7 @@ npx vercel link
 npx vercel env pull .env.local
 ```
 
-The app reads one variable, `DATABASE_URL`. Without it, `npm run dev` and `npm run build` still work and the pre-computed pages load, but the database-backed routes (`/provider/[npi]`, `/hcpcs/[code]`, `/api/providers`, `/api/analysis/deep`) return errors.
+The app reads one variable, `DATABASE_URL`. Without it, `npm run dev` and `npm run build` still work and the pre-computed pages load, but the database-backed routes (`/provider/[npi]`, `/hcpcs/[code]`, `/api/providers`, `/api/analysis/deep`) return errors, and `/federal/analysis` shows a client-side application error because it reads `/api/analysis/deep`.
 
 **No credentials are stored in this repository.**
 
