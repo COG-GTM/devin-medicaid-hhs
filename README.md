@@ -37,6 +37,8 @@ DEVIN//HHS provides unprecedented transparency into Medicaid provider spending, 
 
 ## Development
 
+Requires Node.js 20.9 or newer (Next.js 16's minimum; CI uses Node 20). On older Node, such as the Node 18 that Ubuntu 24.04's `apt install nodejs` gives, `npm run dev` and `npm test` fail.
+
 ```bash
 # Install dependencies
 npm install
@@ -53,15 +55,17 @@ npm run build
 
 ## Environment Configuration
 
-All environment variables are configured via Vercel dashboard:
+All environment variables are configured via Vercel dashboard. Pulling them needs a Vercel account with access to the project; `npx` fetches the Vercel CLI on first use:
 
 ```bash
 # Connect to Vercel project
-vercel link
+npx vercel link
 
 # Pull environment variables for local development
-vercel env pull .env.local
+npx vercel env pull .env.local
 ```
+
+The app reads one variable, `DATABASE_URL`. Without it, `npm run dev` and `npm run build` still work and the pre-computed pages load, but the database-backed routes (`/provider/[npi]`, `/hcpcs/[code]`, `/api/providers`, `/api/analysis/deep`) return errors.
 
 **No credentials are stored in this repository.**
 
