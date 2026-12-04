@@ -37,7 +37,7 @@ DEVIN//HHS provides unprecedented transparency into Medicaid provider spending, 
 
 ## Development
 
-Requires Node.js 20.9 or newer (Next.js 16's minimum; CI uses Node 20). On older Node, such as the Node 18 that Ubuntu 24.04's `apt install nodejs` gives, `npm run dev` and `npm test` fail.
+Requires Node.js 20.19 or newer (Vite 7, used by the Vitest tests, needs 20.19; Next.js 16 needs 20.9; CI uses the latest Node 20). On older Node, `npm test` fails with `ERR_REQUIRE_ESM`, and on Node 18 (what Ubuntu 24.04's `apt install nodejs` gives) `npm run dev` fails too.
 
 ```bash
 # Install dependencies
