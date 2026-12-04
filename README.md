@@ -65,7 +65,7 @@ npx vercel link
 npx vercel env pull .env.local
 ```
 
-The app reads one variable, `DATABASE_URL` (when it is unset, `pg` falls back to the standard `PG*` variables and `localhost:5432`). It always connects with TLS, so a local PostgreSQL needs SSL enabled. Without a reachable database, `npm run dev` and `npm run build` still work and the pre-computed pages load, but the database-backed API routes (`/api/provider/[npi]`, `/api/hcpcs/[code]`, `/api/providers`, `/api/analysis/deep`) return 500. The `/provider/[npi]` and `/hcpcs/[code]` pages show an in-page error, and `/federal/analysis` shows a client-side application error because it reads `/api/analysis/deep`.
+The app reads one variable, `DATABASE_URL`: the project's hosted PostgreSQL, pulled with `npx vercel env pull`. An empty local database is not a substitute, since nothing in the repo creates the `medicaid_provider_spending` table the provider and HCPCS queries read (`scripts/` only adds the federal tables and the analysis views on top of it). Without the database, `npm run dev` and `npm run build` still work and the pre-computed pages load, but the database-backed API routes (`/api/provider/[npi]`, `/api/hcpcs/[code]`, `/api/providers`, `/api/analysis/deep`) return 500. The `/provider/[npi]` and `/hcpcs/[code]` pages show an in-page error, and `/federal/analysis` shows a client-side application error because it reads `/api/analysis/deep`.
 
 **No credentials are stored in this repository.**
 
