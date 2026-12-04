@@ -13,8 +13,8 @@ async function run() {
 
   // A failed CONCURRENTLY build leaves an INVALID index that IF NOT EXISTS would skip.
   const leftover = await pool.query(`
-    SELECT 1 FROM pg_index i JOIN pg_class c ON c.oid = i.indexrelid
-    WHERE c.relname = 'idx_npi_month_paid_cov' AND NOT i.indisvalid
+    SELECT 1 FROM pg_index
+    WHERE indexrelid = to_regclass('idx_npi_month_paid_cov') AND NOT indisvalid
   `);
   if (leftover.rowCount > 0) {
     console.log('Dropping invalid idx_npi_month_paid_cov left by an earlier failed build...');
