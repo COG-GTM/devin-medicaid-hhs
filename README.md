@@ -30,7 +30,7 @@ DEVIN//HHS provides unprecedented transparency into Medicaid provider spending, 
 
 ## Tech Stack
 
-- **Frontend:** Next.js 15, TypeScript, Tailwind CSS
+- **Frontend:** Next.js 16, TypeScript, Tailwind CSS
 - **Database:** TimescaleDB (PostgreSQL)
 - **Deployment:** Vercel
 - **Data Source:** [opendata.hhs.gov](https://opendata.hhs.gov)
@@ -65,7 +65,7 @@ npx vercel link
 npx vercel env pull .env.local
 ```
 
-The app reads one variable, `DATABASE_URL`. Without it, `npm run dev` and `npm run build` still work and the pre-computed pages load, but the database-backed routes (`/provider/[npi]`, `/hcpcs/[code]`, `/api/providers`, `/api/analysis/deep`) return errors, and `/federal/analysis` shows a client-side application error because it reads `/api/analysis/deep`.
+The app reads one variable, `DATABASE_URL`. Without it, `npm run dev` and `npm run build` still work and the pre-computed pages load, but the database-backed API routes (`/api/provider/[npi]`, `/api/hcpcs/[code]`, `/api/providers`, `/api/analysis/deep`) return 500. The `/provider/[npi]` and `/hcpcs/[code]` pages show an in-page error, and `/federal/analysis` shows a client-side application error because it reads `/api/analysis/deep`.
 
 **No credentials are stored in this repository.**
 
